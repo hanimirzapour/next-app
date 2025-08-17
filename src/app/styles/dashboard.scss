@@ -1,0 +1,109 @@
+.dashboard {
+  display: flex;
+  height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.sidebar {
+  margin: 16px 10px 16px 0;
+  border-radius: 12px;
+  width: 240px;
+  background: var(--background2);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+
+  .user-info {
+    text-align: center;
+    margin-bottom: 30px;
+
+    img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      margin: 5px 0;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--foreground);
+    }
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    a {
+      text-decoration: none;
+      color: var(--foreground);
+      padding: 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.05); // میشه با متغیر هم
+      }
+    }
+  }
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  margin: 16px 10px;
+  border-radius: 12px;
+  height: 60px;
+  background: var(--background2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+
+  h1 {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .theme-toggle {
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .logout {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+
+      &:hover {
+        background: #c0392b;
+      }
+    }
+  }
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
