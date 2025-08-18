@@ -4,7 +4,11 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "../../context/ThemeProvider";
 import LogoutIcon from "../icons/Logout";
 
-export default function Header() {
+export default function Header({
+  onToggleSidebar,
+}: {
+  onToggleSidebar?: () => void;
+}) {
   const router = useRouter();
 
   const handleLogout = () => {
@@ -33,7 +37,12 @@ export default function Header() {
 
   return (
     <header className="header">
-      <div>{shamsiDate}</div>
+      <div className="actions">
+        <div className="menu-toggle" onClick={onToggleSidebar}>
+          ☰
+        </div>
+        {shamsiDate}
+      </div>
       <div className="actions">
         <div className="theme-toggle" onClick={toggleTheme}>
           {theme === "dark" ? "☀️" : "🌙"}

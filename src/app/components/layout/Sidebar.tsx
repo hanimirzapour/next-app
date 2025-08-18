@@ -8,7 +8,13 @@ const menuItems = [
   { href: "/dashboard/users", label: "کاربران" },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const [user, setUser] = useState({
     name: "کاربر",
     email: "",
@@ -35,7 +41,7 @@ export default function Sidebar() {
   }, []);
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isOpen ? "open" : ""}`}>
       <div className="user-info">
         <img src={user.avatar} alt="avatar" />
         <h3>{user.name}</h3>
@@ -44,7 +50,7 @@ export default function Sidebar() {
 
       <nav className="menu">
         {menuItems.map((item) => (
-          <Link key={item.href} href={item.href}>
+          <Link key={item.href} href={item.href} onClick={onClose}>
             {item.label}
           </Link>
         ))}
